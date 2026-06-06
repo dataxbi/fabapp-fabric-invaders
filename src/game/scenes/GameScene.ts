@@ -21,6 +21,7 @@ import {
   WAVE_BASE_SPEED,
   WAVE_FIRE_INTERVAL,
 } from '@/game/config';
+import { playGameSound } from '@/game/audio';
 
 interface GameData {
   wave: number;
@@ -211,6 +212,7 @@ export class GameScene extends Phaser.Scene {
     if (firePressed && this.playerBullets.filter(b => b.active).length < MAX_PLAYER_BULLETS) {
       const b = this.add.image(this.player.x, this.player.y - 30, 'bullet-player').setDepth(3);
       this.playerBullets.push(b);
+      playGameSound('shoot');
     }
   }
 
@@ -319,6 +321,7 @@ export class GameScene extends Phaser.Scene {
     const points = enemy.getData('points') as number;
     const name = enemy.getData('iconName') as string;
     this.score += points;
+    playGameSound('enemyHit');
 
     // score popup
     const popup = this.add.text(enemy.x, enemy.y - 4, `+${points}`, {
@@ -389,6 +392,7 @@ export class GameScene extends Phaser.Scene {
 
   private playerHit() {
     this.lives = Math.max(0, this.lives - 1);
+    playGameSound('playerHit');
     this.isInvincible = true;
     this.invincibleTimer = INVINCIBILITY_MS;
 
@@ -414,6 +418,7 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
+    playGameSound('waveClear');
     const text = this.add.text(GAME_WIDTH / 2, GAME_HEIGHT / 2, 'WAVE CLEARED!', {
       fontFamily: '"Arial Black", Arial, sans-serif',
       fontSize: '36px',

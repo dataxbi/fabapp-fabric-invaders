@@ -18,7 +18,7 @@ export function createGame(parent: HTMLElement): Phaser.Game {
       mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
-    audio: { noAudio: true },
+    audio: { noAudio: false },
     render: { pixelArt: false, antialias: true },
   });
 }

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import { GAME_HEIGHT, GAME_WIDTH, PLAYER_LIVES, TOTAL_WAVES } from '@/game/config';
+import { playGameSound } from '@/game/audio';
 
 interface GameOverData {
   score: number;
@@ -33,6 +34,7 @@ export class GameOverScene extends Phaser.Scene {
     // Main message
     const mainText = this.victory ? '🎉  VICTORY!' : 'GAME  OVER';
     const mainColor = this.victory ? '#00ff88' : '#ff4444';
+    playGameSound(this.victory ? 'victory' : 'gameOver');
     this.add.text(GAME_WIDTH / 2, 158, mainText, {
       fontFamily: '"Arial Black", Arial, sans-serif',
       fontSize: '52px',

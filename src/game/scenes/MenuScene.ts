@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import { COLS, ENEMY_ICONS, GAME_HEIGHT, GAME_WIDTH, ICON_SIZE, PLAYER_LIVES, ROWS, TOTAL_WAVES } from '@/game/config';
+import { unlockGameAudio } from '@/game/audio';
 
 export class MenuScene extends Phaser.Scene {
   constructor() {
@@ -60,6 +61,7 @@ export class MenuScene extends Phaser.Scene {
     this.tweens.add({ targets: enterText, alpha: 0.1, duration: 500, yoyo: true, repeat: -1 });
 
     this.input.keyboard!.once('keydown-ENTER', () => {
+      void unlockGameAudio();
       this.scene.start('Game', { wave: 1, score: 0, lives: PLAYER_LIVES });
     });
   }

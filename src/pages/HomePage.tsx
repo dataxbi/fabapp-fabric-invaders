@@ -1,21 +1,17 @@
-import emptyStates from '@/assets/images/logo.jpg';
+import { GameCanvas } from '@/components/GameCanvas';
 import { useAuth } from '@/hooks/AuthContext';
 
 export function HomePage() {
   const { signOut } = useAuth();
 
   return (
-    <div className="relative bg-white min-h-screen flex flex-col items-center justify-center">
-      <h1 className="text-6xl font-bold text-gray-950 tracking-tight">
-        ¡Hola mundo!
-      </h1>
-
-      <br />
-      <img src={emptyStates} alt="" className="" />
-      <br />
+    <div className="relative bg-black w-screen h-screen overflow-hidden">
+      <div className="w-full h-full">
+        <GameCanvas />
+      </div>
       <button
         onClick={() => void signOut()}
-        className="absolute top-5 right-8 text-gray-300 hover:text-gray-500 transition-colors text-xs"
+        className="absolute top-3 right-4 text-gray-700 hover:text-gray-400 transition-colors text-xs z-50"
         aria-label="Cerrar sesión"
       >
         Cerrar sesión
@@ -23,3 +19,4 @@ export function HomePage() {
     </div>
   );
 }
+

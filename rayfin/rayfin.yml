@@ -1,5 +1,5 @@
 id: fabapp-fabric-invaders
-name: fabapp-fabric-invaders
+name: Fabric Invaders
 version: 1.0.0
 services:
   auth:
@@ -11,7 +11,7 @@ services:
     allowedRedirectUris:
       - http://localhost:5173
   data:
-    enabled: true
+    enabled: false
     dialect: mssql
   staticHosting:
     enabled: true

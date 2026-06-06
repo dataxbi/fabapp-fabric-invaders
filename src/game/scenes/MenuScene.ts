@@ -14,6 +14,9 @@ export class MenuScene extends Phaser.Scene {
     this.addStars();
 
     // Logo dataxbi
+    this.add.graphics()
+      .lineStyle(2, 0xffffff, 1)
+      .strokeRect((GAME_WIDTH - 190) / 2, 62 - 24, 190, 48);
     this.add.image(GAME_WIDTH / 2, 62, 'logo').setDisplaySize(190, 48).setAlpha(0.9);
 
     // Title

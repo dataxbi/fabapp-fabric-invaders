@@ -29,6 +29,9 @@ export class GameOverScene extends Phaser.Scene {
     this.addStars();
 
     // Logo (small)
+    this.add.graphics()
+      .lineStyle(2, 0xffffff, 1)
+      .strokeRect((GAME_WIDTH - 160) / 2, 62 - 20, 160, 40);
     this.add.image(GAME_WIDTH / 2, 62, 'logo').setDisplaySize(160, 40).setAlpha(0.75);
 
     // Main message

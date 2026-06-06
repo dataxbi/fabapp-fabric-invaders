@@ -23,6 +23,23 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!/[\\/]node_modules[\\/]/.test(id)) return;
+          const moduleId = id.replace(/\\/g, '/');
+          if (moduleId.includes('/node_modules/phaser/')) return 'phaser';
+          if (moduleId.includes('/node_modules/@microsoft/rayfin')) return 'rayfin';
+          if (
+            moduleId.includes('/node_modules/react/') ||
+            moduleId.includes('/node_modules/react-dom/') ||
+            moduleId.includes('/node_modules/react-router-dom/')
+          ) return 'react';
+          return;
+        },
+      },
+    },
   },
   esbuild: {
     target: 'es2022',

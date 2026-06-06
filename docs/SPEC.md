@@ -105,6 +105,17 @@ Los siguientes iconos del archivo `.excalidrawlib` se usan como enemigos del jue
 - El jugador pierde todas las vidas, **o**
 - Un enemigo alcanza la fila de la nave.
 
+### 4.6 Sonido
+- El juego incluye **solo efectos de sonido**; no hay música de fondo.
+- Se reproducen SFX cortos para:
+  - disparo del jugador,
+  - impacto sobre enemigo,
+  - impacto sobre el jugador,
+  - limpieza de oleada,
+  - victoria,
+  - derrota.
+- El audio se activa dentro de Phaser y arranca con la primera interacción del usuario para evitar bloqueos del navegador.
+
 ---
 
 ## 5. Pantallas
@@ -125,6 +136,7 @@ Los siguientes iconos del archivo `.excalidrawlib` se usan como enemigos del jue
 src/
   game/
     iconRenderer.ts          # Convierte elementos excalidraw → HTMLCanvasElement
+    audio.ts                 # Carga y reproducción de efectos de sonido
     config.ts                # Phaser.Types.Core.GameConfig
     FabricInvaders.ts        # Instancia Phaser.Game y gestiona su ciclo de vida
     scenes/
@@ -147,6 +159,10 @@ src/
 | `package.json` | Añadir `phaser` como dependencia de producción |
 | `vite.config.ts` | Plugin para importar `.excalidrawlib` como JSON |
 | `src/pages/HomePage.tsx` | Reemplazar placeholder por `<GameCanvas />` |
+| `src/game/FabricInvaders.ts` | Habilitar audio en Phaser |
+| `src/game/scenes/GameScene.ts` | Disparar SFX en eventos de juego |
+| `src/game/scenes/MenuScene.ts` | Reproducir sonido de inicio / confirmación |
+| `src/game/scenes/GameOverScene.ts` | Reproducir sonido de victoria o derrota |
 | `AGENTS.md` | Referencia a este documento + convención de commits |
 
 ### 6.3 Archivos que NO se tocan
